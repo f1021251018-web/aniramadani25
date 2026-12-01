@@ -1,0 +1,1268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordSteps - English Vocabulary Learning</title>
+
+<style>
+:root {
+  --orange: #ff963c;
+  --orange-dark: #ed7922;
+  --green: #55a878;
+  --green-dark: #37875c;
+  --cream: #fff8ef;
+  --white: #ffffff;
+  --text: #343434;
+  --muted: #858585;
+  --border: #f0e5d9;
+  --red: #e66c6c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--orange-dark);
+}
+
+.logo-icon {
+  background: #ffe3c8;
+  border-radius: 15px;
+  padding: 10px;
+  font-size: 28px;
+}
+
+.header-tag {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--green-dark);
+  font-weight: bold;
+}
+
+.screen {
+  display: none;
+  animation: appear .25s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(8px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.hero {
+  background: white;
+  border-radius: 25px;
+  padding: 45px 30px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.fox {
+  font-size: 90px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: var(--orange-dark);
+  margin-bottom: 12px;
+}
+
+.hero h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.primary-btn {
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: var(--orange-dark);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 10px;
+}
+
+.top-row h2 {
+  font-size: 25px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 17px;
+  border: 1px solid var(--border);
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 25px;
+  color: var(--orange-dark);
+  margin-bottom: 5px;
+}
+
+.stat-card span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.level-card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  transition: .2s;
+}
+
+.level-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+}
+
+.level-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.level-card h3 {
+  margin-bottom: 9px;
+  font-size: 21px;
+}
+
+.level-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.level-card button {
+  margin-top: 18px;
+  width: 100%;
+}
+
+.progress-wrap {
+  background: #eee9e3;
+  height: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  width: 0%;
+  transition: .3s;
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+}
+
+.step-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 10px;
+  text-align: center;
+  transition: .2s;
+}
+
+.step-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.step-card .step-number {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--orange-dark);
+  margin-bottom: 7px;
+}
+
+.step-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.step-card .done {
+  color: var(--green-dark);
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.panel {
+  background: white;
+  border-radius: 22px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  margin-top: 20px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.panel-title h2 {
+  font-size: 22px;
+}
+
+.word-card {
+  background: #fff7ed;
+  border: 1px solid #ffe4c8;
+  padding: 22px;
+  border-radius: 17px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.word-card h3 {
+  font-size: 20px;
+  color: var(--orange-dark);
+  margin-bottom: 6px;
+}
+
+.word-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.speak-btn {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 20px;
+}
+
+.quiz-question {
+  background: #fff7ed;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.quiz-emoji {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.quiz-question h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.quiz-question p {
+  color: var(--muted);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option-btn {
+  background: white;
+  border: 2px solid var(--border);
+  padding: 16px;
+  border-radius: 13px;
+  text-align: left;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.option-btn:hover {
+  border-color: var(--orange);
+}
+
+.option-btn.selected {
+  background: #fff0df;
+  border-color: var(--orange);
+}
+
+.option-btn.correct {
+  background: #e8f7ed;
+  border-color: var(--green);
+}
+
+.option-btn.wrong {
+  background: #fff0f0;
+  border-color: var(--red);
+}
+
+.feedback {
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 18px;
+  display: none;
+  line-height: 1.5;
+}
+
+.feedback.show {
+  display: block;
+}
+
+.feedback.good {
+  background: #e8f7ed;
+  color: var(--green-dark);
+}
+
+.feedback.bad {
+  background: #fff0f0;
+  color: #c24c4c;
+}
+
+.quiz-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  gap: 10px;
+}
+
+.score-card {
+  background: white;
+  padding: 35px;
+  text-align: center;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+}
+
+.score-emoji {
+  font-size: 70px;
+  margin-bottom: 15px;
+}
+
+.score-card h2 {
+  font-size: 28px;
+  color: var(--orange-dark);
+  margin-bottom: 12px;
+}
+
+.big-score {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--green-dark);
+  margin: 15px;
+}
+
+.review-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.review-item strong {
+  color: var(--orange-dark);
+}
+
+.review-item .answer-correct {
+  color: var(--green-dark);
+}
+
+.review-item .answer-wrong {
+  color: #d45b5b;
+}
+
+.level-progress-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+}
+
+.level-progress-card h3 {
+  margin-bottom: 7px;
+}
+
+.level-progress-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 30px 10px 15px;
+}
+
+@media(max-width:700px) {
+  .level-grid {grid-template-columns: 1fr;}
+  .stats {grid-template-columns: 1fr;}
+  .step-grid {grid-template-columns: repeat(2, 1fr);}
+  .options {grid-template-columns: 1fr;}
+  .hero h1 {font-size: 32px;}
+  .top-row {align-items: flex-start;}
+  .panel {padding: 18px;}
+  .word-card {padding: 15px;}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">🦊</span>
+    <span>WordSteps</span>
+  </div>
+  <div class="header-tag">English Vocabulary Learning</div>
+</header>
+
+<!-- WELCOME SCREEN -->
+<section id="welcome" class="screen active">
+  <div class="hero">
+    <div class="fox">🦊📚</div>
+    <h1>WordSteps</h1>
+    <h2>English Vocabulary Learning Application</h2>
+    <p>
+      Learn English vocabulary step by step!
+      Improve your vocabulary, practice spelling,
+      and test your knowledge with fun quizzes.
+    </p>
+    <button class="primary-btn" onclick="show('menu')">
+      Start Learning →
+    </button>
+    <p style="margin-top:20px;color:var(--green-dark);font-weight:bold;">
+      Small Steps, Big Progress!
+    </p>
+  </div>
+</section>
+
+<!-- MENU SCREEN -->
+<section id="menu" class="screen">
+  <div class="top-row">
+    <div>
+      <h2>Welcome to WordSteps! 👋</h2>
+      <p class="subtitle">Choose your English learning level.</p>
+    </div>
+    <button class="secondary-btn" onclick="show('welcome')">Home</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <strong id="totalCompleted">0</strong>
+      <span>Completed Steps</span>
+    </div>
+    <div class="stat-card">
+      <strong>3</strong>
+      <span>Learning Levels</span>
+    </div>
+    <div class="stat-card">
+      <strong id="totalPercent">0%</strong>
+      <span>Overall Progress</span>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:20px;">
+    <h3>Overall Learning Progress</h3>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="overallBar"></div>
+    </div>
+  </div>
+
+  <div class="level-grid">
+    <div class="level-card">
+      <div class="level-icon">🌱</div>
+      <h3>Easy Level</h3>
+      <p>Learn basic and familiar English vocabulary.</p>
+      <button class="primary-btn" onclick="selectLevel('Easy')">Start Easy</button>
+    </div>
+
+    <div class="level-card">
+      <div class="level-icon">🌿</div>
+      <h3>Medium Level</h3>
+      <p>Learn more vocabulary for daily conversations.</p>
+      <button class="primary-btn" onclick="selectLevel('Medium')">Start Medium</button>
+    </div>
+
+    <div class="level-card">
+      <div class="level-icon">🌳</div>
+      <h3>Hard Level</h3>
+      <p>Practice more challenging English vocabulary.</p>
+      <button class="primary-btn" onclick="selectLevel('Hard')">Start Hard</button>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <button class="secondary-btn" onclick="showProgress()">View My Progress</button>
+  </div>
+</section>
+
+<!-- STEPS SCREEN -->
+<section id="steps" class="screen">
+  <div class="top-row">
+    <div>
+      <h2 id="levelTitle">Easy Level</h2>
+      <p class="subtitle">Choose a step to start learning.</p>
+    </div>
+    <button class="secondary-btn" onclick="show('menu')">← Back</button>
+  </div>
+
+  <div class="panel" style="margin-bottom:20px;">
+    <div style="display:flex;justify-content:space-between;">
+      <strong>Level Progress</strong>
+      <span id="levelPercent">0%</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="levelBar"></div>
+    </div>
+  </div>
+
+  <div class="step-grid" id="stepGrid"></div>
+</section>
+
+<!-- LEARN SCREEN -->
+<section id="learn" class="screen">
+  <div class="top-row">
+    <div>
+      <h2>Vocabulary Learning 📖</h2>
+      <p class="subtitle" id="learnSubtitle">Learn these words.</p>
+    </div>
+    <button class="secondary-btn" onclick="backToSteps()">← Steps</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <h2 id="learnStep">Step 1</h2>
+      <span id="learnCount">10 Words</span>
+    </div>
+    <div id="wordList"></div>
+    <div style="margin-top:20px;text-align:right;">
+      <button class="primary-btn" onclick="startQuiz()">
+        Start Quiz →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ SCREEN -->
+<section id="quiz" class="screen">
+  <div class="top-row">
+    <div>
+      <h2>Vocabulary Quiz ✏️</h2>
+      <p class="subtitle">Choose the correct answer.</p>
+    </div>
+    <button class="secondary-btn" onclick="backToSteps()">Exit Quiz</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <strong id="quizStep">Step 1</strong>
+      <span id="quizCount">Question 1/10</span>
+    </div>
+
+    <div class="progress-wrap" style="margin-bottom:22px;">
+      <div class="progress-fill" id="quizBar"></div>
+    </div>
+
+    <div class="quiz-question">
+      <div class="quiz-emoji" id="quizEmoji">📝</div>
+      <h2 id="quizPrompt">What is the meaning of this word?</h2>
+      <p id="quizInstruction">Choose the correct answer below.</p>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="quiz-footer">
+      <span>Score: <strong id="quizScore">0</strong></span>
+      <button class="primary-btn" id="checkBtn" onclick="checkAnswer()">
+        Check Answer
+      </button>
+      <button class="primary-btn" id="nextQuestionBtn"
+        onclick="nextQuestion()" style="display:none;">
+        Next Question →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT SCREEN -->
+<section id="result" class="screen">
+  <div class="score-card">
+    <div class="score-emoji" id="resultEmoji">🎉</div>
+    <h2 id="resultTitle">Great Job!</h2>
+    <p id="resultMessage">You have completed this quiz.</p>
+    <div class="big-score" id="scoreText">0/10</div>
+    <p id="resultSub">Keep practicing!</p>
+
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:25px;">
+      <button class="primary-btn" onclick="showReview()">Review Answers</button>
+      <button class="secondary-btn" onclick="backToSteps()">Back to Steps</button>
+      <button class="secondary-btn" onclick="show('menu')">Main Menu</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW SCREEN -->
+<section id="review" class="screen">
+  <div class="top-row">
+    <div>
+      <h2>Quiz Review 📚</h2>
+      <p class="subtitle">Check your answers and learn from mistakes.</p>
+    </div>
+    <button class="secondary-btn" onclick="show('result')">← Result</button>
+  </div>
+  <div id="reviewList"></div>
+</section>
+
+<!-- PROGRESS SCREEN -->
+<section id="progress" class="screen">
+  <div class="top-row">
+    <div>
+      <h2>My Learning Progress 📊</h2>
+      <p class="subtitle">See your learning achievements.</p>
+    </div>
+    <button class="secondary-btn" onclick="show('menu')">← Back</button>
+  </div>
+
+  <div class="panel">
+    <h2 id="progressPercent">0%</h2>
+    <p class="subtitle">Total learning progress</p>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <p style="margin-top:12px;" id="progressCount">0 of 30 steps completed</p>
+  </div>
+
+  <div id="progressLevels" style="margin-top:20px;"></div>
+</section>
+
+<footer>
+  WordSteps © 2026 · Small Steps, Big Progress!
+  <br><br>
+  Learn English Vocabulary with Fun!
+</footer>
+
+</div>
+
+<script>
+/* =====================================
+   WORD DATABASE
+===================================== */
+
+const vocabulary = {
+  Easy: [
+    ["apple","apel"],["book","buku"],["cat","kucing"],
+    ["dog","anjing"],["house","rumah"],["water","air"],
+    ["school","sekolah"],["table","meja"],["chair","kursi"],
+    ["flower","bunga"],["sun","matahari"],["moon","bulan"],
+    ["bird","burung"],["fish","ikan"],["mother","ibu"],
+    ["father","ayah"],["friend","teman"],["food","makanan"],
+    ["milk","susu"],["door","pintu"],["window","jendela"],
+    ["pencil","pensil"],["bag","tas"],["shoes","sepatu"],
+    ["tree","pohon"],["car","mobil"],["road","jalan"],
+    ["happy","senang"],["beautiful","cantik"],["small","kecil"]
+  ],
+
+  Medium: [
+    ["adventure","petualangan"],["careful","berhati-hati"],
+    ["culture","budaya"],["discover","menemukan"],
+    ["environment","lingkungan"],["experience","pengalaman"],
+    ["favorite","favorit"],["healthy","sehat"],
+    ["important","penting"],["journey","perjalanan"],
+    ["knowledge","pengetahuan"],["language","bahasa"],
+    ["memory","kenangan"],["necessary","diperlukan"],
+    ["opportunity","kesempatan"],["prepare","mempersiapkan"],
+    ["quiet","tenang"],["responsible","bertanggung jawab"],
+    ["successful","berhasil"],["tradition","tradisi"],
+    ["improve","meningkatkan"],["challenge","tantangan"],
+    ["confident","percaya diri"],["decision","keputusan"],
+    ["education","pendidikan"],["friendly","ramah"],
+    ["goal","tujuan"],["honest","jujur"],
+    ["imagine","membayangkan"],["patient","sabar"]
+  ],
+
+  Hard: [
+    ["accomplish","menyelesaikan"],["adapt","menyesuaikan"],
+    ["ambitious","berambisi"],["analyze","menganalisis"],
+    ["appreciate","menghargai"],["circumstance","keadaan"],
+    ["consequence","konsekuensi"],["contribute","berkontribusi"],
+    ["demonstrate","menunjukkan"],["determine","menentukan"],
+    ["efficient","efisien"],["essential","sangat penting"],
+    ["evaluate","mengevaluasi"],["expand","memperluas"],
+    ["independent","mandiri"],["influence","pengaruh"],
+    ["inspiration","inspirasi"],["maintain","mempertahankan"],
+    ["perspective","sudut pandang"],["significant","penting"],
+    ["accurate","akurat"],["approach","pendekatan"],
+    ["beneficial","bermanfaat"],["communicate","berkomunikasi"],
+    ["complex","rumit"],["consistent","konsisten"],
+    ["creative","kreatif"],["establish","mendirikan"],
+    ["potential","potensi"],["reliable","dapat diandalkan"]
+  ]
+};
+
+/* =====================================
+   APPLICATION STATE
+===================================== */
+
+let currentLevel = "Easy";
+let currentStep = 1;
+let currentWords = [];
+let questions = [];
+let questionIndex = 0;
+let selectedAnswer = null;
+let score = 0;
+let answers = [];
+let quizChecked = false;
+
+const completed = {
+  Easy: [],
+  Medium: [],
+  Hard: []
+};
+
+const totalSteps = 10;
+const questionsPerStep = 10;
+
+/* =====================================
+   SCREEN MANAGEMENT
+===================================== */
+
+function show(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(screenId).classList.add("active");
+
+  if (screenId === "menu") {
+    updateOverallProgress();
+  }
+}
+
+function selectLevel(level) {
+  currentLevel = level;
+
+  document.getElementById("levelTitle").textContent =
+    level + " Level";
+
+  renderSteps();
+  show("steps");
+}
+
+/* =====================================
+   PROGRESS SYSTEM
+===================================== */
+
+function updateOverallProgress() {
+  const total = 30;
+  const done =
+    completed.Easy.length +
+    completed.Medium.length +
+    completed.Hard.length;
+
+  const percent = Math.round(done / total * 100);
+
+  document.getElementById("totalCompleted").textContent = done;
+  document.getElementById("totalPercent").textContent = percent + "%";
+  document.getElementById("overallBar").style.width = percent + "%";
+}
+
+function renderSteps() {
+  const grid = document.getElementById("stepGrid");
+  grid.innerHTML = "";
+
+  const done = completed[currentLevel].length;
+  const percent = Math.round(done / totalSteps * 100);
+
+  document.getElementById("levelPercent").textContent = percent + "%";
+  document.getElementById("levelBar").style.width = percent + "%";
+
+  for (let i = 1; i <= totalSteps; i++) {
+    const isDone = completed[currentLevel].includes(i);
+
+    const card = document.createElement("div");
+    card.className = "step-card";
+
+    card.innerHTML = `
+      <div class="step-number">${i}</div>
+      <p>Step ${i}</p>
+      <div class="done">${isDone ? "✓ Completed" : "Start Learning"}</div>
+    `;
+
+    card.onclick = () => openStep(i);
+    grid.appendChild(card);
+  }
+}
+
+function showProgress() {
+  const total = 30;
+  const done =
+    completed.Easy.length +
+    completed.Medium.length +
+    completed.Hard.length;
+
+  const percent = Math.round(done / total * 100);
+
+  document.getElementById("progressPercent").textContent =
+    percent + "%";
+
+  document.getElementById("progressBar").style.width =
+    percent + "%";
+
+  document.getElementById("progressCount").textContent =
+    done + " of 30 steps completed";
+
+  const container = document.getElementById("progressLevels");
+  container.innerHTML = "";
+
+  ["Easy", "Medium", "Hard"].forEach(level => {
+    const count = completed[level].length;
+    const p = Math.round(count / 10 * 100);
+
+    const card = document.createElement("div");
+    card.className = "level-progress-card";
+
+    card.innerHTML = `
+      <h3>${level} Level</h3>
+      <p>${count} of 10 steps completed</p>
+      <div class="progress-wrap">
+        <div class="progress-fill" style="width:${p}%"></div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+
+  show("progress");
+}
+
+/* =====================================
+   VOCABULARY LEARNING
+===================================== */
+
+function getStepWords(level, step) {
+  const bank = vocabulary[level];
+
+  const start = ((step - 1) * 3) % bank.length;
+  const result = [];
+
+  for (let i = 0; i < 10; i++) {
+    result.push(bank[(start + i) % bank.length]);
+  }
+
+  return result;
+}
+
+function openStep(step) {
+  currentStep = step;
+  currentWords = getStepWords(currentLevel, currentStep);
+
+  document.getElementById("learnStep").textContent =
+    currentLevel + " - Step " + currentStep;
+
+  document.getElementById("learnSubtitle").textContent =
+    "Study these 10 English vocabulary words.";
+
+  document.getElementById("learnCount").textContent =
+    currentWords.length + " Words";
+
+  const list = document.getElementById("wordList");
+  list.innerHTML = "";
+
+  currentWords.forEach((word, index) => {
+    const item = document.createElement("div");
+    item.className = "word-card";
+
+    item.innerHTML = `
+      <div>
+        <h3>${index + 1}. ${word[0]}</h3>
+        <p>Meaning: ${word[1]}</p>
+      </div>
+      <button class="speak-btn" onclick="speakWord('${word[0]}')"
+        aria-label="Listen to pronunciation">🔊</button>
+    `;
+
+    list.appendChild(item);
+  });
+
+  show("learn");
+}
+
+function speakWord(word) {
+  if (!("speechSynthesis" in window)) {
+    alert("Speech is not supported in this browser.");
+    return;
+  }
+
+  const speech = new SpeechSynthesisUtterance(word);
+  speech.lang = "en-US";
+  speech.rate = 0.8;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function backToSteps() {
+  renderSteps();
+  show("steps");
+}
+
+/* =====================================
+   QUIZ SYSTEM
+===================================== */
+
+function startQuiz() {
+  questions = currentWords.map(word => {
+    const wrongAnswers = vocabulary[currentLevel]
+      .filter(item => item[1] !== word[1])
+      .map(item => item[1]);
+
+    const shuffledWrong = shuffle(wrongAnswers).slice(0, 3);
+
+    const options = shuffle([
+      word[1],
+      ...shuffledWrong
+    ]);
+
+    return {
+      english: word[0],
+      correct: word[1],
+      options: options
+    };
+  });
+
+  questionIndex = 0;
+  score = 0;
+  answers = [];
+  selectedAnswer = null;
+  quizChecked = false;
+
+  renderQuestion();
+  show("quiz");
+}
+
+function shuffle(array) {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+function renderQuestion() {
+  const question = questions[questionIndex];
+
+  selectedAnswer = null;
+  quizChecked = false;
+
+  document.getElementById("quizStep").textContent =
+    currentLevel + " - Step " + currentStep;
+
+  document.getElementById("quizCount").textContent =
+    "Question " + (questionIndex + 1) + "/" + questions.length;
+
+  document.getElementById("quizScore").textContent = score;
+
+  document.getElementById("quizBar").style.width =
+    ((questionIndex + 1) / questions.length * 100) + "%";
+
+  document.getElementById("quizEmoji").textContent = "📝";
+
+  document.getElementById("quizPrompt").textContent =
+    question.english;
+
+  document.getElementById("quizInstruction").textContent =
+    "Choose the correct Indonesian meaning.";
+
+  const optionsContainer = document.getElementById("options");
+  optionsContainer.innerHTML = "";
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+
+    button.className = "option-btn";
+    button.textContent =
+      String.fromCharCode(65 + index) + ". " + option;
+
+    button.onclick = () => selectAnswer(option, button);
+
+    optionsContainer.appendChild(button);
+  });
+
+  const feedback = document.getElementById("feedback");
+  feedback.className = "feedback";
+  feedback.textContent = "";
+
+  document.getElementById("checkBtn").style.display = "inline-block";
+  document.getElementById("nextQuestionBtn").style.display = "none";
+}
+
+function selectAnswer(option, button) {
+  if (quizChecked) return;
+
+  selectedAnswer = option;
+
+  document.querySelectorAll(".option-btn").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+}
+
+function checkAnswer() {
+  if (selectedAnswer === null) {
+    alert("Please select an answer first!");
+    return;
+  }
+
+  if (quizChecked) return;
+
+  quizChecked = true;
+
+  const question = questions[questionIndex];
+  const correct = selectedAnswer === question.correct;
+
+  if (correct) score++;
+
+  answers.push({
+    english: question.english,
+    selected: selectedAnswer,
+    correct: question.correct,
+    isCorrect: correct
+  });
+
+  document.querySelectorAll(".option-btn").forEach(button => {
+    const value = button.textContent.substring(3);
+
+    button.disabled = true;
+
+    if (value === question.correct) {
+      button.classList.add("correct");
+    } else if (value === selectedAnswer) {
+      button.classList.add("wrong");
+    }
+  });
+
+  const feedback = document.getElementById("feedback");
+
+  feedback.className =
+    "feedback show " + (correct ? "good" : "bad");
+
+  feedback.textContent = correct
+    ? "🎉 Excellent! Your answer is correct."
+    : "❌ Not quite. The correct answer is: " + question.correct;
+
+  document.getElementById("quizScore").textContent = score;
+  document.getElementById("checkBtn").style.display = "none";
+  document.getElementById("nextQuestionBtn").style.display = "inline-block";
+
+  if (questionIndex === questions.length - 1) {
+    document.getElementById("nextQuestionBtn").textContent =
+      "See Result →";
+  }
+}
+
+function nextQuestion() {
+  if (!quizChecked) return;
+
+  questionIndex++;
+
+  if (questionIndex < questions.length) {
+    document.getElementById("nextQuestionBtn").textContent =
+      "Next Question →";
+
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+/* =====================================
+   QUIZ RESULT
+===================================== */
+
+function finishQuiz() {
+  if (!completed[currentLevel].includes(currentStep)) {
+    completed[currentLevel].push(currentStep);
+  }
+
+  const percentage = score / questions.length * 100;
+
+  let title;
+  let emoji;
+  let message;
+
+  if (percentage >= 80) {
+    title = "Excellent Work!";
+    emoji = "🏆";
+    message = "You did a great job. Keep learning!";
+  } else if (percentage >= 60) {
+    title = "Good Job!";
+    emoji = "🌟";
+    message = "You are making progress. Keep practicing!";
+  } else {
+    title = "Keep Practicing!";
+    emoji = "💪";
+    message = "Do not give up. Review the vocabulary and try again!";
+  }
+
+  document.getElementById("resultEmoji").textContent = emoji;
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMessage").textContent = message;
+
+  document.getElementById("scoreText").textContent =
+    score + "/" + questions.length;
+
+  document.getElementById("resultSub").textContent =
+    "Your score: " + Math.round(percentage) + "%";
+
+  show("result");
+  updateOverallProgress();
+}
+
+/* =====================================
+   ANSWER REVIEW
+===================================== */
+
+function showReview() {
+  const container = document.getElementById("reviewList");
+  container.innerHTML = "";
+
+  answers.forEach((answer, index) => {
+    const item = document.createElement("div");
+    item.className = "review-item";
+
+    item.innerHTML = `
+      <strong>Question ${index + 1}: ${answer.english}</strong>
+      <p>Your answer:
+        <span class="${answer.isCorrect ? "answer-correct" : "answer-wrong"}">
+          ${answer.selected}
+        </span>
+      </p>
+      <p>Correct answer:
+        <span class="answer-correct">${answer.correct}</span>
+      </p>
+      <p>${answer.isCorrect ? "✓ Correct" : "✗ Incorrect"}</p>
+    `;
+
+    container.appendChild(item);
+  });
+
+  show("review");
+}
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+updateOverallProgress();
+</script>
+
+</body>
+</html>
